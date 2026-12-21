@@ -1,21 +1,96 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Pagi</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000"><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#000;color:#fff;overflow:hidden}header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 10px;background:linear-gradient(#000,transparent);font-size:15px;font-weight:700}header span{opacity:.7}header .on{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}.search{position:absolute;right:10px;font-size:20px}.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}.post{height:100dvh;scroll-snap-align:start;position:relative;background:#000}.post video,.post img{width:100%;height:100%;object-fit:cover}.grad{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.7))}.side{position:absolute;right:8px;bottom:110px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:10}.ava{width:48px;height:48px;border-radius:50%;border:2px solid #fff;object-fit:cover}.plus2{margin-top:-18px;background:#fe2c55;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;font-size:16px}.ic{font-size:28px;text-align:center}.ic small{display:block;font-size:12px;font-weight:700}.bottom-info{position:absolute;left:10px;bottom:95px;z-index:10;right:75px}.bottom-info b{font-size:17px}.bottom-info p{font-size:14px;margin-top:6px;line-height:1.4}.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:8px 0 14px;border-top:1px solid #222;text-align:center;font-size:11px;z-index:20}.nav b{display:block;font-size:20px}.add{width:46px;height:28px;background:#fff;border-radius:8px;color:#000;font-size:22px;line-height:28px;border-left:5px solid #25f4ee;border-right:5px solid #fe2c55}</style></head><body>
-<header><span>📺 LIVE</span><span>STEM</span><span>Community</span><span>Following</span><span class="on">For You</span><span class="search">🔍</span></header>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pagi</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:14px;padding:12px;background:linear-gradient(#000,transparent);font-weight:700;font-size:14px}
+header span{opacity:.7} header .on{opacity:1;border-bottom:2px solid #fff}
+.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.post{height:100dvh;scroll-snap-align:start;position:relative;background:#000}
+.post video,.post img{width:100%;height:100%;object-fit:cover}
+.side{position:absolute;right:8px;bottom:110px;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:10}
+.ava{width:48px;height:48px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.ic{font-size:28px;text-align:center;cursor:pointer}
+.ic small{display:block;font-size:12px;font-weight:700}
+.info{position:absolute;left:10px;bottom:95px;z-index:10;right:75px}
+.info b{font-size:17px}.info p{font-size:14px;margin-top:6px;line-height:1.4}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:8px 0 14px;border-top:1px solid #222;text-align:center;font-size:11px;z-index:30}
+.nav b{display:block;font-size:20px}.add{width:46px;height:28px;background:#fff;border-radius:8px;color:#000;font-size:22px;line-height:28px;border-left:5px solid #25f4ee;border-right:5px solid #fe2c55}
+.page{display:none;height:100dvh;overflow-y:auto;padding:70px 16px 90px}.page.show{display:block}
+.card{background:#161616;border-radius:12px;padding:14px;margin:10px 0}
+.btn{background:#fe2c55;border:none;color:#fff;padding:13px;width:100%;border-radius:10px;font-weight:700;font-size:16px;margin-top:10px}
+.btn2{background:#fff;color:#000}
+.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #222}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:none;background:#222;color:#fff;margin:8px 0}
+</style>
+</head>
+<body>
+<header id="topbar"><span>📺 LIVE</span><span>STEM</span><span>Community</span><span>Following</span><span class="on">For You</span></header>
 <div class="feed" id="feed"></div>
-<div class="nav"><div><b>🏠</b>Home</div><div><b>👥</b>Friends</div><div><div class="add">+</div></div><div><b>💬</b>Inbox</div><div><b>👤</b>Profile</div></div>
+
+<div class="page" id="uploadPage">
+<h2>➕ Weka Video Mpya</h2>
+<p style="opacity:.7;margin:8px 0">Chagua video kutoka simu yako - itaonekana For You!</p>
+<input type="file" id="fileInput" accept="video/*">
+<input id="capInput" placeholder="Andika caption... #pagi #viral">
+<input id="nameInput" placeholder="Jina lako @...">
+<button class="btn" onclick="uploadVideo()">📤 Post Video</button>
+<button class="btn btn2" onclick="showPage('home')">← Rudi Home</button>
+</div>
+
+<div class="page" id="profilePage">
+<h2>👤 Profile Yangu</h2><p>@pagi_tz • Mwanza 🇹🇿</p>
+<div style="display:flex;gap:18px;margin:12px 0"><b>12 Following</b><b>1.2K Followers</b><b>45 Likes</b></div>
+<button class="btn" onclick="showPage('settingsPage')">⚙️ Settings</button>
+<button class="btn btn2" onclick="showPage('uploadPage')">➕ Weka Video</button>
+<button class="btn btn2" onclick="installApp()">⬇️ Download App Kwenye Screen</button>
+</div>
+
+<div class="page" id="settingsPage">
+<h2>⚙️ Settings</h2>
+<div class="card">
+<div class="row"><span>👤 Jina la Profile</span><span>@pagi_tz ›</span></div>
+<div class="row"><span>🌍 Lugha</span><span>Kiswahili ›</span></div>
+<div class="row"><span>🔔 Notifications</span><span>ON ✅</span></div>
+<div class="row"><span>🔒 Privacy</span><span>OFF</span></div>
+<div class="row"><span>⚡ Data Saver - Chapu</span><span>ON ✅</span></div>
+<div class="row"><span>📱 Version</span><span>Pagi v3.0</span></div>
+</div>
+<button class="btn" onclick="alert('Settings zimehifadhiwa! ✅')">💾 Hifadhi Settings</button>
+<button class="btn btn2" onclick="showPage('profilePage')">← Rudi</button>
+</div>
+
+<div class="nav">
+<div onclick="showPage('home')"><b>🏠</b>Home</div>
+<div onclick="alert('Friends - karibu!')"><b>👥</b>Friends</div>
+<div onclick="showPage('uploadPage')"><div class="add">+</div></div>
+<div onclick="alert('Inbox - huna ujumbe')"><b>💬</b>Inbox</div>
+<div onclick="showPage('profilePage')"><b>👤</b>Profile</div>
+</div>
+
 <script>
-const data=[
-{user:"@gevanc_tz",desc:"Motivation 🔥 #goviral #jifunzekitu #tanzaniantiktok 🇹🇿",likes:"139K",com:"849",save:"17.4K",share:"3,476",img:"https://picsum.photos/720/1280?random=1",vid:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
-{user:"@pagi_tz",desc:"Karibu Pagi! 🔥 #pagi #viral #mwanza",likes:"12.4K",com:"234",save:"1.2K",share:"890",img:"https://picsum.photos/720/1280?random=2",vid:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
-{user:"@neema_dance",desc:"Dance challenge! 💃 Unaweza? #dance",likes:"25K",com:"1.2K",save:"5K",share:"2K",img:"https://picsum.photos/720/1280?random=3",vid:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
-{user:"@mwanza_boy",desc:"Mwanza ni noma! 🌅 #rockcity",likes:"8.9K",com:"432",save:"900",share:"300",img:"https://picsum.photos/720/1280?random=4",vid:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"}
-];
-const feed=document.getElementById('feed');
-data.forEach(d=>{
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+function installApp(){if(deferred)deferred.prompt();else alert('Chrome: bonyeza ⋮ > Add to Home screen > Add')}
+function showPage(p){document.getElementById('feed').style.display=p==='home'?'block':'none';document.getElementById('topbar').style.display=p==='home'?'flex':'none';['uploadPage','profilePage','settingsPage'].forEach(id=>document.getElementById(id).classList.toggle('show',id===p+'Page'))}
+function downloadVideo(el){let v=el.closest('.post').querySelector('video');let a=document.createElement('a');a.href=v.src;a.download='pagi-video.mp4';document.body.appendChild(a);a.click();a.remove();alert('Video inashuka sasa! ✅ Angalia Downloads!')}
+function addPost(user,desc,vidUrl,img,likes){
+let feed=document.getElementById('feed');
 let el=document.createElement('div');el.className='post';
-el.innerHTML=`<img src="${d.img}"><video src="${d.vid}" loop muted playsinline preload="auto" poster="${d.img}"></video><div class="grad"></div><div class="side"><img class="ava" src="${d.img}"><div class="plus2">+</div><div class="ic">❤️<small>${d.likes}</small></div><div class="ic">💬<small>${d.com}</small></div><div class="ic">🔖<small>${d.save}</small></div><div class="ic">↗️<small>${d.share}</small></div></div><div class="bottom-info"><b>${d.user}</b><p>${d.desc}</p><p>🎵 Original sound - ${d.user}</p></div>`;
+el.innerHTML=`<video src="${vidUrl}" loop muted playsinline preload="auto" poster="${img||''}"></video><div class="side"><img class="ava" src="${img||'https://picsum.photos/100/100?random=9'}"><div class="ic" onclick="this.style.color='#fe2c55'">❤️<small>${likes||'0'}</small></div><div class="ic" onclick="alert('Comment - karibu!')">💬<small>234</small></div><div class="ic">🔖<small>1K</small></div><div class="ic" onclick="downloadVideo(this)">⬇️<small>Download</small></div><div class="ic" onclick="alert('Shared!')">↗️<small>Share</small></div></div><div class="info"><b>${user}</b><p>${desc}</p><p>🎵 Original sound - ${user}</p></div>`;
 feed.appendChild(el);
-});
-let o=new IntersectionObserver(es=>{es.forEach(e=>{let v=e.target.querySelector('video');if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}})},{threshold:.6});
-document.querySelectorAll('.post').forEach(p=>o.observe(p));
-</script></body></html>
+let o=new IntersectionObserver(es=>{es.forEach(e=>{let vv=e.target.querySelector('video');if(e.isIntersecting){vv.play().catch(()=>{})}else{vv.pause()}})},{threshold:.6});o.observe(el);
+}
+function uploadVideo(){let f=document.getElementById('fileInput').files[0];if(!f){alert('Chagua video kwanza!');return}let url=URL.createObjectURL(f);let name=document.getElementById('nameInput').value||'@pagi_tz';let cap=document.getElementById('capInput').value||'Video mpya! 🔥 #pagi';addPost(name,cap,url,'',0);showPage('home');alert('Video yako imewekwa! ✅ Iko juu For You!')}
+addPost('@gevanc_tz','#motivation #goviral #jifunzekitu #tanzaniantiktok 🇹🇿','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4','https://picsum.photos/720/1280?random=1','139K');
+addPost('@pagi_tz','Karibu Pagi! 🔥 #pagi #viral','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4','https://picsum.photos/720/1280?random=2','12.4K');
+addPost('@neema_dance','Dance challenge! 💃 #dance','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4','https://picsum.photos/720/1280?random=3','25K');
+</script>
+</body>
+</html>
