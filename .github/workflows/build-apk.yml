@@ -1,47 +1,16 @@
 name: Tengeneza Pagi APK
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
+on: [push, workflow_dispatch]
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - run: npm install -g @bubblewrap/cli
-      - run: |
-          cat > twa-manifest.json << 'EOF'
-          {
-            "packageId": "com.pagi.app",
-            "host": "pagipaul2-beep.github.io",
-            "name": "Pagi",
-            "themeColor": "#000000",
-            "navigationColor": "#000000",
-            "backgroundColor": "#000000",
-            "enableNotifications": true,
-            "startUrl": "/Pagi/",
-            "iconUrl": "https://picsum.photos/512/512?random=99",
-            "maskableIconUrl": "https://picsum.photos/512/512?random=99",
-            "manifestUrl": "https://pagipaul2-beep.github.io/Pagi/manifest.json",
-            "splashScreenFadeOutDuration": 300,
-            "display": "standalone",
-            "orientation": "portrait",
-            "fingerprints": []
-          }
-          EOF
-          bubblewrap build --skipPwaCheck --manifest=twa-manifest.json || true
-          ls -R app/build/outputs || ls -R ./app || echo "no build"
+          node-version: 20
+      - run: npm install -g @pwabuilder/cli
+      - run: pwa-builder https://pagipaul2-beep.github.io/Pagi/ --platform android --packageId com.pagi.app
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: Pagi-APK-AAB
-          path: |
-            app/build/outputs/**/*
-            ./**/app/build/outputs/**/*
+          name: Pagi-APK
+          path: "**/*.apk"
