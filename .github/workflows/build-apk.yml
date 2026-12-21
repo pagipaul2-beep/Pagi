@@ -1,0 +1,29 @@
+name: Tengeneza Pagi APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g @bubblewrap/cli
+      - run: |
+          mkdir -p apk-build
+          cd apk-build
+          bubblewrap init --manifest=https://pagipaul2-beep.github.io/Pagi/manifest.json --directory=./pagi-app --skipPwaCheck || true
+      - run: |
+          cd apk-build/pagi-app
+          bubblewrap build || bubblewrap build --skipPwaCheck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pagi-APK
+          path: apk-build/pagi-app/app/build/outputs/**/*.apk
