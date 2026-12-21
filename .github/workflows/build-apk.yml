@@ -1,16 +1,39 @@
-name: Tengeneza Pagi APK
-on: [push, workflow_dispatch]
+
+name: Build PAGI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
-          node-version: 20
-      - run: npm install -g @pwabuilder/cli
-      - run: pwa-builder https://pagipaul2-beep.github.io/Pagi/ --platform android --packageId com.pagi.app
-      - uses: actions/upload-artifact@v4
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          name: Pagi-APK
-          path: "**/*.apk"
+          channel: stable
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAGI-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
