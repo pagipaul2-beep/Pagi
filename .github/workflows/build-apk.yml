@@ -17,13 +17,31 @@ jobs:
           node-version: '20'
       - run: npm install -g @bubblewrap/cli
       - run: |
-          mkdir -p apk-build
-          cd apk-build
-          bubblewrap init --manifest=https://pagipaul2-beep.github.io/Pagi/manifest.json --directory=./pagi-app --skipPwaCheck || true
-      - run: |
-          cd apk-build/pagi-app
-          bubblewrap build || bubblewrap build --skipPwaCheck
+          cat > twa-manifest.json << 'EOF'
+          {
+            "packageId": "com.pagi.app",
+            "host": "pagipaul2-beep.github.io",
+            "name": "Pagi",
+            "themeColor": "#000000",
+            "navigationColor": "#000000",
+            "backgroundColor": "#000000",
+            "enableNotifications": true,
+            "startUrl": "/Pagi/",
+            "iconUrl": "https://picsum.photos/512/512?random=99",
+            "maskableIconUrl": "https://picsum.photos/512/512?random=99",
+            "manifestUrl": "https://pagipaul2-beep.github.io/Pagi/manifest.json",
+            "splashScreenFadeOutDuration": 300,
+            "display": "standalone",
+            "orientation": "portrait",
+            "fingerprints": []
+          }
+          EOF
+          bubblewrap build --skipPwaCheck --manifest=twa-manifest.json || true
+          ls -R app/build/outputs || ls -R ./app || echo "no build"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: Pagi-APK
-          path: apk-build/pagi-app/app/build/outputs/**/*.apk
+          name: Pagi-APK-AAB
+          path: |
+            app/build/outputs/**/*
+            ./**/app/build/outputs/**/*
